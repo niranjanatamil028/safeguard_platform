@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phishing Detector – SafeGuard</title>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/">⬡ SafeGuard</a></div>
+    <div class="nav-links">
+      <a href="/" >Home</a>
+      <a href="/phishing-detector" class="active">Phishing Detector</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/resume-builder">Resume Builder</a>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="page-header">
+      <h1>🔍 Phishing & Fake Profile Detector</h1>
+      <p>Enter any URL or social media profile link to analyse it for phishing signals, fake identity markers, and spam patterns.</p>
+    </div>
+
+    <!-- Input area -->
+    <div class="card">
+      <label class="input-label" for="urlInput">URL or Social Media Profile Link</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="urlInput"
+          class="text-input"
+          placeholder="e.g. https://paypa1-secure.com/login  or  instagram.com/someprofile"
+        />
+        <button class="btn-primary" onclick="analyzeURL()">Analyse</button>
+      </div>
+      <div class="examples-row">
+        <span class="example-label">Try examples:</span>
+        <button class="chip" onclick="setExample('http://paypa1-secure-login.tk/verify')">Phishing URL</button>
+        <button class="chip" onclick="setExample('https://www.google.com')">Safe URL</button>
+        <button class="chip" onclick="setExample('https://instagram.com/someuser')">Real Instagram</button>
+        <button class="chip" onclick="setExample('http://instagram-login-verify.com/account')">Fake Instagram</button>
+      </div>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" style="display:none">
+      <div class="spinner"></div>
+      <p>Analysing URL for threats…</p>
+    </div>
+
+    <!-- Result panel -->
+    <div id="result" style="display:none">
+      <div class="result-header" id="resultHeader">
+        <div class="risk-badge" id="riskBadge"></div>
+        <div class="risk-score-wrap">
+          <div class="risk-score-label">Risk Score</div>
+          <div class="risk-score-value" id="riskScore"></div>
+        </div>
+      </div>
+
+      <!-- Feature breakdown -->
+      <div class="card mt-16">
+        <h3 class="card-title">Feature Breakdown</h3>
+        <div id="featuresGrid" class="features-grid"></div>
+      </div>
+
+      <!-- Warnings -->
+      <div class="card mt-16" id="warningsCard">
+        <h3 class="card-title">⚠ Warnings</h3>
+        <ul id="warningsList" class="check-list"></ul>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="card mt-16">
+        <h3 class="card-title">Recommendations</h3>
+        <ul id="recsList" class="check-list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/phishing.js"></script>
+</body>
+</html>

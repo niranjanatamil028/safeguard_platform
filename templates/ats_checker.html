@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATS Resume Checker – SafeGuard</title>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><a href="/">⬡ SafeGuard</a></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/phishing-detector">Phishing Detector</a>
+      <a href="/ats-checker" class="active">ATS Checker</a>
+      <a href="/resume-builder">Resume Builder</a>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="page-header">
+      <h1>📋 ATS Resume Checker</h1>
+      <p>Upload your resume (PDF or DOCX) to get an ATS compatibility score and specific fix instructions.</p>
+    </div>
+
+    <!-- Upload card -->
+    <div class="card">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <div class="dropzone-icon">📄</div>
+        <p class="dropzone-text">Drop your resume here or <span class="link">click to browse</span></p>
+        <p class="dropzone-sub">PDF or DOCX — max 5 MB</p>
+        <input type="file" id="fileInput" accept=".pdf,.docx" style="display:none" onchange="handleFileSelect(event)"/>
+      </div>
+      <div id="fileName" class="file-name" style="display:none"></div>
+      <button class="btn-primary mt-16" id="checkBtn" onclick="checkATS()" style="display:none">Check ATS Compatibility</button>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" style="display:none">
+      <div class="spinner"></div>
+      <p>Analysing your resume…</p>
+    </div>
+
+    <!-- Result -->
+    <div id="result" style="display:none">
+      <!-- Score gauge -->
+      <div class="card score-card">
+        <div class="score-circle-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="54" />
+            <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="54"
+                    stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+          </svg>
+          <div class="score-center">
+            <div class="score-num" id="scoreNum">0</div>
+            <div class="score-grade" id="scoreGrade"></div>
+          </div>
+        </div>
+        <div class="score-info">
+          <h2 id="scoreLabel">ATS Score</h2>
+          <p id="scoreDesc"></p>
+        </div>
+      </div>
+
+      <!-- Passed checks -->
+      <div class="card mt-16">
+        <h3 class="card-title">✅ Passed Checks</h3>
+        <ul id="passedList" class="check-list passed"></ul>
+      </div>
+
+      <!-- Issues -->
+      <div class="card mt-16">
+        <h3 class="card-title">❌ Issues Found</h3>
+        <ul id="issuesList" class="check-list issues"></ul>
+      </div>
+
+      <!-- Fix instructions -->
+      <div class="card mt-16 fix-card">
+        <h3 class="card-title">🔧 How to Fix</h3>
+        <ol id="fixList" class="fix-list"></ol>
+      </div>
+
+      <div class="card mt-16" style="text-align:center">
+        <p>Want an ATS-ready resume from scratch?</p>
+        <a href="/resume-builder" class="btn-primary">Build an ATS Resume →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/ats_checker.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeGuard Platform</title>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav class="navbar">
+    <div class="nav-brand">⬡ SafeGuard</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/phishing-detector">Phishing Detector</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/resume-builder">Resume Builder</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <p class="hero-tag">AI-Powered Security & Career Tools</p>
+      <h1 class="hero-title">Your Digital<br/><span class="accent">Safety Net</span></h1>
+      <p class="hero-sub">
+        Detect phishing links instantly. Build ATS-perfect resumes. Check your resume before applying.
+      </p>
+      <a href="/phishing-detector" class="btn-primary">Get Started →</a>
+    </div>
+  </section>
+
+  <!-- ── TOOLS GRID ── -->
+  <section class="tools-section">
+    <h2 class="section-title">Three tools. One platform.</h2>
+    <div class="tools-grid">
+
+      <!-- Phishing Detector -->
+      <div class="tool-card" onclick="window.location='/phishing-detector'">
+        <div class="tool-icon">🔍</div>
+        <h3>Phishing Detector</h3>
+        <p>Paste any URL or social media profile link (Instagram, Twitter, Facebook, LinkedIn, ShareChat) to instantly check if it's fake, phishing, or spam.</p>
+        <ul class="feature-list">
+          <li>ML + rule-based detection</li>
+          <li>Brand impersonation checks</li>
+          <li>Social media profile analysis</li>
+          <li>Risk score & warnings</li>
+        </ul>
+        <div class="card-cta">Detect Now →</div>
+      </div>
+
+      <!-- ATS Checker -->
+      <div class="tool-card" onclick="window.location='/ats-checker'">
+        <div class="tool-icon">📋</div>
+        <h3>ATS Resume Checker</h3>
+        <p>Upload your PDF or DOCX resume and get an ATS score with detailed instructions on what to fix before submitting to job applications.</p>
+        <ul class="feature-list">
+          <li>Supports PDF & DOCX</li>
+          <li>Checks 8 ATS criteria</li>
+          <li>Section structure analysis</li>
+          <li>Actionable fix instructions</li>
+        </ul>
+        <div class="card-cta">Check Resume →</div>
+      </div>
+
+      <!-- Resume Builder -->
+      <div class="tool-card" onclick="window.location='/resume-builder'">
+        <div class="tool-icon">✍️</div>
+        <h3>ATS Resume Builder</h3>
+        <p>Fill in your details and we'll generate a clean, black & white, ATS-optimised PDF resume — no formatting headaches, guaranteed machine-readable.</p>
+        <ul class="feature-list">
+          <li>ATS-safe single-column layout</li>
+          <li>No tables or graphics</li>
+          <li>Instant PDF download</li>
+          <li>Professional formatting</li>
+        </ul>
+        <div class="card-cta">Build Resume →</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p>⬡ SafeGuard Platform &mdash; Built with Flask, Python & ML</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
