@@ -1,27 +1,7 @@
-# SafeGuard Platform — Python Dependencies
-# Install with: pip install -r requirements.txt
-
-# ── Web Framework ──
 Flask==3.0.3
 Werkzeug==3.0.3
-
-# ── PDF Parsing ──
-pdfplumber==0.11.0          # Primary PDF text extractor (better table detection)
-PyPDF2==3.0.1               # Fallback PDF reader
-
-# ── DOCX Parsing ──
-python-docx==1.1.2          # Read/write .docx files
-
-# ── PDF Generation ──
-reportlab==4.2.2            # Generate ATS-safe PDF resumes
-
-# ── ML (Optional — for future ML-based phishing model) ──
-scikit-learn==1.5.1         # Random Forest classifier
-numpy==1.26.4               # Numerical operations
-pandas==2.2.2               # Data manipulation (for training data)
-joblib==1.4.2               # Model serialisation
-
-# ── Utilities ──
-requests==2.32.3            # HTTP requests (for future WHOIS / VirusTotal API)
-python-dotenv==1.0.1        # Environment variable management
-gunicorn==22.0.0            # Production WSGI server
+pdfplumber==0.11.0
+PyPDF2==3.0.1
+python-docx==1.1.2
+reportlab==4.2.2
+gunicorn==22.0.0
